@@ -1,0 +1,105 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+paths:
+  /portfolio:
+    get:
+      operationId: getPortfolio
+      summary: Live public GitHub projects and Credly badges
+      responses:
+        "200":
+          description: Public portfolio feeds, independently cached with source status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Portfolio"
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+components:
+  schemas:
+    Portfolio:
+      type: object
+      required: [projects, badges, sources]
+      properties:
+        projects:
+          type: array
+          items: { $ref: "#/components/schemas/Project" }
+        badges:
+          type: array
+          items: { $ref: "#/components/schemas/Badge" }
+        profile:
+          $ref: "#/components/schemas/GithubProfile"
+        sources:
+          type: array
+          items: { $ref: "#/components/schemas/FeedStatus" }
+    GithubProfile:
+      type: object
+      required: [name, avatarUrl, publicRepos, followers, url]
+      properties:
+        name: { type: string }
+        avatarUrl: { type: string }
+        publicRepos: { type: integer }
+        followers: { type: integer }
+        url: { type: string }
+    Project:
+      type: object
+      required: [name, description, url, language, stars, forks, topics, pinned]
+      properties:
+        name: { type: string }
+        description: { type: string }
+        url: { type: string }
+        language: { type: string }
+        stars: { type: integer }
+        forks: { type: integer }
+        topics:
+          type: array
+          items: { type: string }
+        pinned: { type: boolean }
+        homepage: { type: string }
+    Badge:
+      type: object
+      required: [id, name, issuer, imageUrl, url, issuedAt, category]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        issuer: { type: string }
+        imageUrl: { type: string }
+        url: { type: string }
+        issuedAt: { type: string }
+        category: { type: string, enum: [Google Cloud, AWS, Other] }
+    FeedStatus:
+      type: object
+      required: [name, status, message]
+      properties:
+        name: { type: string }
+        status: { type: string, enum: [live, cached, unavailable] }
+        message: { type: string }
+        updatedAt: { type: string }
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+

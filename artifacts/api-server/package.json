@@ -1,0 +1,10 @@
+{
+  "name": "@workspace/api-server",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python3 python/server.py",
+    "build": "python3 -m py_compile python/server.py python/feeds.py",
+    "start": "python3 python/server.py"
+  }
+}

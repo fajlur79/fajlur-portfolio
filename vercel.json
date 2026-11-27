@@ -1,0 +1,16 @@
+{
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm run build",
+  "outputDirectory": "artifacts/fajlur-portfolio/dist/public",
+  "functions": {
+    "api/*.py": {
+      "includeFiles": "artifacts/api-server/python/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
