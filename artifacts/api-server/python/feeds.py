@@ -24,6 +24,7 @@ METADATA_CACHE_LIMIT = 16
 _metadata_cache = OrderedDict()
 _metadata_lock = threading.Lock()
 _locks = {name: threading.Lock() for name in ("GitHub", "Credly")}
+_cache = {}
 log = logging.getLogger("portfolio.feeds")
 
 

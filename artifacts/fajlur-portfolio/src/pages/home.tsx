@@ -94,7 +94,8 @@ function Nav() {
         <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/80 border-b border-foreground/10">
             <div className="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
                 <a href="#top" className="font-mono text-sm font-bold tracking-tight" data-testid="link-home">
-                    fajlur<span className="text-primary">@</span>kol<span className="caret text-primary">_</span>
+                    fajlur<span className="text-primary">79</span>
+                    <span className="caret text-primary">_</span>
                 </a>
                 <nav className="hidden md:flex items-center gap-1">
                     {NAV.map(([id, label]) => (
